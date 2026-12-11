@@ -270,7 +270,6 @@ RTC_DATA_ATTR rtcMem rM = {
 
 RTC_DATA_ATTR unsigned char rtcMd5[16];
 
-namespace {
 struct RtcPersistentData
 {
 #if INK_ALARMS
@@ -284,7 +283,6 @@ struct RtcPersistentData
     bool screenInverted;
     bool watchfaceInverted;
 };
-}
 
 void getPersistentSettingsHash(const rtcMem *mem, unsigned char *hashOut)
 {
