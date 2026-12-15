@@ -398,6 +398,16 @@
 #define WATCHFACE_INVERT_COLORS 0
 #endif
 
+#ifndef APPLE_JOKE
+#define APPLE_JOKE 1
+#endif
+#ifndef APPLE_JOKE_DEVICE_NAME
+#define APPLE_JOKE_DEVICE_NAME "Airpods"
+#endif
+#ifndef APPLE_JOKE_DELAY
+#define APPLE_JOKE_DELAY 800
+#endif
+
 #if !SCREEN_INVERT_COLORS
 #define SC_BLACK_INIT GxEPD_BLACK
 #define SC_WHITE_INIT GxEPD_WHITE

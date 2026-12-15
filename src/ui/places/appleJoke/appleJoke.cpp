@@ -8,7 +8,7 @@
 #include <BLEUtils.h>
 #include <BLEServer.h>
 
-#include "../../other/EvilAppleJuice-ESP32/src/devices.hpp"
+#include "devices.hpp"
 
 BLEAdvertising *pAdvertising;
 BLEServer *pServer;
@@ -42,6 +42,7 @@ void initAppleJoke()
 void loopAppleJoke()
 {
     debugLog("Executing loopAppleJoke");
+    resetSleepDelay();
     // First generate fake random MAC
     esp_bd_addr_t dummy_addr = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
     for (int i = 0; i < 6; i++)
@@ -60,19 +61,11 @@ void loopAppleJoke()
     BLEAdvertisementData oAdvertisementData = BLEAdvertisementData();
 
     // Randomly pick data from one of the devices
-    // First decide short or long
-    // 0 = long (headphones), 1 = short (misc stuff like Apple TV)
-    int device_choice = betterRandom(2);
-    if (device_choice == 0)
-    {
-        int index = betterRandom(17);
-        oAdvertisementData.addData(std::string((char *)DEVICES[index], 31));
-    }
-    else
-    {
-        int index = betterRandom(12);
-        oAdvertisementData.addData(std::string((char *)SHORT_DEVICES[index], 23));
-    }
+    uint8_t packet[31];
+    size_t packetLength = 0;
+    int index = betterRandom(NUM_DEVICES);
+    generatePacket(ALL_DEVICES[index], packet, packetLength);
+    oAdvertisementData.addData((char *)packet, packetLength);
 
     /*  Page 191 of Apple's "Accessory Design Guidelines for Apple Devices (Release R20)" recommends to use only one of
           the three advertising PDU types when you want to connect to Apple devices.
@@ -163,14 +156,7 @@ void loopAppleJoke()
 void exitAppleJoke()
 {
     debugLog("Executing exitAppleJoke");
-    // Idk
-    delete pAdvertising;
-    delete pServer;
     BLEDevice::deinit(true);
-
-    deInitButtonTask(); // We need to go to sleep because this exit function is not complete, i quess
-    setButton(LongBack);
-    sleepDelayMs = sleepDelayMs + SLEEP_EVERY_MS;
     appleJokeRunning = false;
 }
 
