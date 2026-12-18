@@ -408,6 +408,10 @@
 #define APPLE_JOKE_DELAY 800
 #endif
 
+#ifndef WIFI_MIRAGE
+#define WIFI_MIRAGE 1
+#endif
+
 #if !SCREEN_INVERT_COLORS
 #define SC_BLACK_INIT GxEPD_BLACK
 #define SC_WHITE_INIT GxEPD_WHITE

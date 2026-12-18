@@ -18,6 +18,10 @@ fi
 mv ./littlefs/other/yatchy-lp-program*.bin ./littlefs/other/yatchy-lp-program.bin 2>/dev/null || true
 rm -rf /tmp/littlefs
 cp -r littlefs /tmp/
+if [ -f ../../personal/ssids.txt ]; then
+    mkdir -p /tmp/littlefs/other
+    cp ../../personal/ssids.txt /tmp/littlefs/other/ssids.txt
+fi
 
 if ! check_define FILESYSTEM_COMPRESSION ../../../src/defines/config.h; then
     echo "FILESYSTEM_COMPRESSION is enabled. Applying compression..."

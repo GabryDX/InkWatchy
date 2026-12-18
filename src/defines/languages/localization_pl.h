@@ -183,6 +183,7 @@
 #define MENU_WIFI_TOOL "Narzedzie WiFi"
 #define MENU_EATING_APPLES "Jedzenie jablek"
 #define MENU_SMASHING_APPLES "Rozbijanie jablek"
+#define MENU_WIFI_MIRAGE "WiFi Mirage"
 #define MENU_GAMES "Gry"
 #define MENU_CREDITS "Autorzy"
 #define MENU_WIFI "WiFi"

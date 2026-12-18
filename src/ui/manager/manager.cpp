@@ -433,6 +433,20 @@ void loopManager()
 #endif
         break;
     }
+    case wifiMirageMenu:
+    {
+#if WIFI_MIRAGE
+        managerLaunchFunc(wifiMirageMenu, initWifiMirageMenu, loopMenu);
+#endif
+        break;
+    }
+    case wifiMirage:
+    {
+#if WIFI_MIRAGE
+        managerLaunchFunc(wifiMirage, initWifiMirage, loopWifiMirage, exitWifiMirage);
+#endif
+        break;
+    }
     case calendarDateMenu:
     {
 #if CALENDAR

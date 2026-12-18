@@ -264,6 +264,14 @@ void manageSleep()
                 return;
             }
 #endif
+#if WIFI_MIRAGE
+            if (wifiMirageRunning == true)
+            {
+                debugLog("Wifi mirage is running, waiting...");
+                resetSleepDelay();
+                return;
+            }
+#endif
 #if ATCHY_VER == YATCHY
             // Yatchy should never go to sleep, because of RGB diode and the interrupt switching problem (from fully charged to discharging)
             // Yes we test for both

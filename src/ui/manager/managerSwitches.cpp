@@ -221,6 +221,18 @@ void switchApple2()
     generalSwitch(apple2);
 }
 
+#if WIFI_MIRAGE
+void switchWifiMirageMenu()
+{
+    generalSwitch(wifiMirageMenu);
+}
+
+void switchWifiMirage()
+{
+    generalSwitch(wifiMirage);
+}
+#endif
+
 void switchPong()
 {
     generalSwitch(pong);
