@@ -5,6 +5,7 @@
 extern TaskHandle_t wifiTask;
 extern std::mutex wifiTaskMutex;
 
+void setWifiCountryCode();
 void createWifiTask(uint8_t tries, void (*functionToRunAfterConnection)(), uint8_t wifiPriority);
 void turnOnWifiTask(void *parameter);
 void turnOffWifiMinimal();

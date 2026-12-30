@@ -183,6 +183,7 @@
 #define MENU_WIFI_TOOL "Wifi nastroj"
 #define MENU_EATING_APPLES "Jedenie jablk"
 #define MENU_SMASHING_APPLES "Drtenie jablk"
+#define MENU_WIFI_MIRAGE "WiFi Mirage"
 #define MENU_GAMES "Hry"
 #define MENU_CREDITS "Kredity"
 #define MENU_WIFI "Wifi"

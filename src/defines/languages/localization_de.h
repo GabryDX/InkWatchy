@@ -183,6 +183,7 @@
 #define MENU_WIFI_TOOL "WiFi Tool"
 #define MENU_EATING_APPLES "Apfel essen"
 #define MENU_SMASHING_APPLES "Apfel zerquetschen"
+#define MENU_WIFI_MIRAGE "WiFi Mirage"
 #define MENU_GAMES "Spiele"
 #define MENU_CREDITS "Credits"
 #define MENU_WIFI "WiFi"

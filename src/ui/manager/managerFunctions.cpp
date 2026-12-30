@@ -4,7 +4,7 @@
 void initMainMenu()
 {
     int count = -1;
-    entryMenu buttons[15];
+    entryMenu buttons[16];
 #if CALENDAR
     {
         count = count + 1;
@@ -93,6 +93,13 @@ void initMainMenu()
         debugLog("Adding apple joke to menu");
         count = count + 1;
         buttons[count] = {MENU_SMASHING_APPLES, "apple", switchApple2};
+    }
+#endif
+#if WIFI_MIRAGE
+    {
+        debugLog("Adding wifi mirage to menu");
+        count = count + 1;
+        buttons[count] = {MENU_WIFI_MIRAGE, "wifiIcon", switchWifiMirageMenu};
     }
 #endif
 #if PONG || TETRIS || JUMPER || SNAKE || DICE || PAINT || GAME_2048 || EIGHTBALL

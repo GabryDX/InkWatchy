@@ -41,6 +41,8 @@ typedef enum
     vaultMenu,  // because of exit function
     apple,
     apple2,
+    wifiMirageMenu,
+    wifiMirage,
     calendarDateMenu,
     calendarEventMenu,
     videoPlayer,
@@ -181,6 +183,10 @@ void switchVideoMenu();
 #endif
 void switchApple();
 void switchApple2();
+#if WIFI_MIRAGE
+void switchWifiMirageMenu();
+void switchWifiMirage();
+#endif
 void switchPong();
 #if PAINT
 void switchPaint();

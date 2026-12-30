@@ -205,8 +205,11 @@ extern uint16_t SCWhite;
 #include "../ui/places/credits/credits.h"
 #endif
 #if APPLE_JOKE
-#include "../ui/appleJoke/appleJoke.h"
-#include "../ui/appleJoke/appleSour.h"
+#include "../ui/places/appleJoke/appleJoke.h"
+#include "../ui/places/appleJoke/appleSour.h"
+#endif
+#if WIFI_MIRAGE
+#include "../ui/places/wifiMirage/wifiMirage.h"
 #endif
 #if RGB_DIODE
 #include "../ui/places/party/party.h"
