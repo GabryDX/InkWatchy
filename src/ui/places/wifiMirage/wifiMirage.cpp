@@ -62,6 +62,7 @@ static const int trollSsidCount = sizeof(trollSsids) / sizeof(trollSsids[0]);
 static String customSsids[MAX_CUSTOM_SSIDS];
 static int customSsidCount = 0;
 static bool mirageActive = false;
+static unsigned long mirageStartMs = 0;
 
 static const uint8_t mirageChannels[] = {1, 6, 11};
 static const int mirageChannelCount = sizeof(mirageChannels) / sizeof(mirageChannels[0]);
@@ -228,6 +229,7 @@ void initWifiMirage()
 {
     wifiMirageRunning = true;
     mirageActive = true;
+    mirageStartMs = millis();
     debugLog("Executing initWifiMirage");
 
     if (currentMirageMode == MIRAGE_CUSTOM)
@@ -257,6 +259,13 @@ void initWifiMirage()
 
 void loopWifiMirage()
 {
+    if (WIFI_MIRAGE_TIMEOUT_MS > 0 && (millis() - mirageStartMs >= WIFI_MIRAGE_TIMEOUT_MS))
+    {
+        debugLog("WiFi Mirage auto-stop timeout reached");
+        switchBack();
+        return;
+    }
+
     resetSleepDelay();
 
     if (mirageActive == false)

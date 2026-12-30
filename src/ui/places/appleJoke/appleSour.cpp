@@ -10,6 +10,7 @@
 
 BLEAdvertising *SourPAdvertising;
 BLEServer *SourPServer;
+static unsigned long s_sourStartMs = 0;
 
 // https://github.com/RapierXbox/ESP32-Sour-Apple
 
@@ -40,6 +41,7 @@ BLEAdvertisementData getOAdvertisementData() {
 
 void initAppleSour() {
     appleJokeRunning = true;
+    s_sourStartMs = millis();
     debugLog("Executing initAppleSour");
     // Show text
     dis->fillScreen(SCWhite);
@@ -59,6 +61,11 @@ void initAppleSour() {
 
 void loopAppleSour() {
   debugLog("Executing loopAppleSour");
+  if (APPLE_JOKE_TIMEOUT_MS > 0 && (millis() - s_sourStartMs >= APPLE_JOKE_TIMEOUT_MS)) {
+      debugLog("Apple sour auto-stop timeout reached");
+      switchBack();
+      return;
+  }
   resetSleepDelay();
   delay(40);
   BLEAdvertisementData advertisementData = getOAdvertisementData();

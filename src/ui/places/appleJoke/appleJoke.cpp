@@ -243,6 +243,7 @@ static const char *const s_modeNames[MODE_COUNT] = {
 
 static BroadcastMode s_mode = MODE_ALL;
 static unsigned long s_lastUiUpdateMs = 0;
+static unsigned long s_startMs = 0;
 static String s_lastStatus = "Starting...";
 
 static void drawAppleJokeScreen(bool fullRefresh) {
@@ -272,6 +273,7 @@ void initAppleJoke() {
     debugLog("Executing initAppleJoke (EvilESP32 port)");
     s_lastStatus = "Starting...";
     s_lastUiUpdateMs = millis();
+    s_startMs = s_lastUiUpdateMs;
 
     s_globalRoundIdx = 0;
     for (int i = 0; i < NUM_GROUPS; i++) {
@@ -323,6 +325,11 @@ void initAppleJoke() {
 }
 
 void loopAppleJoke() {
+    if (APPLE_JOKE_TIMEOUT_MS > 0 && (millis() - s_startMs >= APPLE_JOKE_TIMEOUT_MS)) {
+        debugLog("Apple joke auto-stop timeout reached");
+        switchBack();
+        return;
+    }
     resetSleepDelay();
     if (!pAdvertising) {
         delayTask(100);
