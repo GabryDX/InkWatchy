@@ -155,6 +155,14 @@ static void drawWrappedBookText(String text, int maxWidth)
 {
     int cursorY = startHeightBook;
     int lineHeight = startHeightBook;
+    const GFXfont *font = BOOK_FONT;
+    if (font != nullptr && font->yAdvance > lineHeight)
+    {
+        lineHeight = font->yAdvance;
+    }
+
+    dis->setTextWrap(false);
+
     String line = "";
     int len = text.length();
     int i = 0;
@@ -185,9 +193,12 @@ static void drawWrappedBookText(String text, int maxWidth)
         String word = text.substring(wordStart, i);
         String candidate = line.length() == 0 ? word : line + " " + word;
 
+        int16_t x1 = 0;
+        int16_t y1 = 0;
         uint16_t w = 0;
-        getTextBounds(candidate, NULL, NULL, &w, NULL);
-        if (w <= maxWidth)
+        uint16_t h = 0;
+        dis->getTextBounds(candidate, 1, cursorY, &x1, &y1, &w, &h);
+        if ((x1 + w) <= maxWidth)
         {
             line = candidate;
         }
@@ -211,6 +222,8 @@ static void drawWrappedBookText(String text, int maxWidth)
         dis->setCursor(1, cursorY);
         dis->print(line);
     }
+
+    dis->setTextWrap(true);
 }
 
 bool openedBook = false;
