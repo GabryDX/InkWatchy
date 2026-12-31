@@ -151,6 +151,68 @@ void resetStartAxc()
 }
 #endif
 
+static void drawWrappedBookText(String text, int maxWidth)
+{
+    int cursorY = startHeightBook;
+    int lineHeight = startHeightBook;
+    String line = "";
+    int len = text.length();
+    int i = 0;
+
+    while (i < len && cursorY <= 195)
+    {
+        if (text[i] == '\n')
+        {
+            dis->setCursor(1, cursorY);
+            dis->print(line);
+            line = "";
+            cursorY += lineHeight;
+            i++;
+            continue;
+        }
+
+        if (text[i] == ' ')
+        {
+            i++;
+            continue;
+        }
+
+        int wordStart = i;
+        while (i < len && text[i] != ' ' && text[i] != '\n')
+        {
+            i++;
+        }
+        String word = text.substring(wordStart, i);
+        String candidate = line.length() == 0 ? word : line + " " + word;
+
+        uint16_t w = 0;
+        getTextBounds(candidate, NULL, NULL, &w, NULL);
+        if (w <= maxWidth)
+        {
+            line = candidate;
+        }
+        else if (line.length() == 0)
+        {
+            dis->setCursor(1, cursorY);
+            dis->print(word);
+            cursorY += lineHeight;
+        }
+        else
+        {
+            dis->setCursor(1, cursorY);
+            dis->print(line);
+            cursorY += lineHeight;
+            line = word;
+        }
+    }
+
+    if (line.length() > 0 && cursorY <= 195)
+    {
+        dis->setCursor(1, cursorY);
+        dis->print(line);
+    }
+}
+
 bool openedBook = false;
 File bookFile;
 String showPage(int page, bool actuallyShowIt, int charsPerPage)
@@ -185,15 +247,30 @@ String showPage(int page, bool actuallyShowIt, int charsPerPage)
     }
     debugLog("Seeking the file to: " + String(page));
     bookFile.seek(page, SeekSet);
-    uint8_t *buf = (uint8_t *)malloc(charsPerPage * sizeof(uint8_t));
-    bookFile.read(buf, charsPerPage);
+    uint8_t *buf = (uint8_t *)malloc((charsPerPage + 1) * sizeof(uint8_t));
+    size_t bytesRead = bookFile.read(buf, charsPerPage);
+    buf[bytesRead] = '\0';
     String str = String((char *)buf);
-    str = str.substring(0, charsPerPage);
     free(buf);
     debugLog("book str is now: " + str);
     if (actuallyShowIt == true)
     {
-        dis->print(str);
+        drawWrappedBookText(str, 198);
+
+        int totalBytes = getLastPageNumber();
+        if (totalBytes > 0)
+        {
+            int barWidth = (int)(((long)page * 200L) / totalBytes);
+            if (barWidth < 0)
+            {
+                barWidth = 0;
+            }
+            if (barWidth > 200)
+            {
+                barWidth = 200;
+            }
+            dis->fillRect(0, 198, barWidth, 2, SCBlack);
+        }
     }
     // dis->print(fsGetString(String(getPageNumber()), "Failed to open page: " + String(getPageNumber()) + " book isin't probably in filesystem?", "/book/"));
     dUChange = true;
@@ -297,10 +374,24 @@ void loopBook()
     }
     case LongUp:
     {
+#if ACC_ENABLED && BOOK_ACC_SWITCHING
+        resetStartAxc();
+#endif
+        changePageUp(BOOK_CHARS_PER_PAGE * 5);
+        waitForReturn = false;
+        changedPageAxis = 0;
+        previousChangeDirection = none;
         break;
     }
     case LongDown:
     {
+#if ACC_ENABLED && BOOK_ACC_SWITCHING
+        resetStartAxc();
+#endif
+        changePageDown(BOOK_CHARS_PER_PAGE * 5);
+        waitForReturn = false;
+        changedPageAxis = 0;
+        previousChangeDirection = none;
         break;
     }
     default:
@@ -496,6 +587,10 @@ void changePageUp(int charsPerPage, bool regularShow)
     if (page > getLastPageNumber())
     {
         page = getLastPageNumber() - charsPerPage;
+    }
+    if (page < 0)
+    {
+        page = 0;
     }
     setPageNumber(page);
     if (regularShow == true)
